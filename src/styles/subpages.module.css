@@ -1,0 +1,218 @@
+/* Shared Editorial Styles for Subpages, Details & Legal Pages */
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.imageFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--color-border-dark);
+}
+
+.imageFrameLight {
+  border-color: var(--color-border-light);
+  box-shadow: var(--shadow-card-light);
+}
+
+.coverImage {
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.proseStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bodyDark {
+  color: var(--text-muted-light);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.bodyLight {
+  color: var(--text-muted-dark);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.cardGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.cardGrid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.infoCardDark {
+  padding: 2rem;
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.infoCardLight {
+  padding: 2rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+
+.cardIndex {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-red);
+}
+
+.bulletList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  line-height: 1.6;
+}
+
+.bulletIcon {
+  color: var(--color-red);
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+}
+
+.safetyBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: var(--radius-xs);
+  border-left: 3px solid var(--color-red);
+  background-color: rgba(230, 57, 70, 0.08);
+  color: inherit;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin-top: 1.75rem;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+/* Service Directory Cards */
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-charcoal);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  transition:
+    transform var(--duration-med) var(--ease-out-expo),
+    border-color var(--duration-med) var(--ease-out-expo);
+}
+
+.serviceCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-red);
+}
+
+.serviceMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.serviceBody {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+/* Legal Prose */
+.legalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.legalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.legalHeading {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.metaBox {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 960px) {
+  .splitGrid,
+  .cardGrid3,
+  .metaBox {
+    grid-template-columns: 1fr;
+  }
+
+  .cardGrid2 {
+    grid-template-columns: 1fr;
+  }
+}

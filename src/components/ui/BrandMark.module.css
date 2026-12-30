@@ -1,0 +1,45 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+  transition:
+    transform var(--duration-med) var(--ease-out-expo),
+    filter var(--duration-med) var(--ease-smooth);
+}
+
+.brand:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.16));
+}
+
+.logoImg {
+  display: block;
+  width: auto;
+  height: 60px;
+  max-width: 150px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.footerLogo .logoImg {
+  height: 118px;
+  max-width: 240px;
+}
+
+.compact .logoImg {
+  height: 56px;
+  max-width: 140px;
+}
+
+@media (max-width: 640px) {
+  .logoImg {
+    height: 46px;
+    max-width: 120px;
+  }
+
+  .footerLogo .logoImg {
+    height: 98px;
+    max-width: 210px;
+  }
+}

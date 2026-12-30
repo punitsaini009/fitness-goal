@@ -1,0 +1,135 @@
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-black);
+  transition:
+    transform var(--duration-med) var(--ease-out-expo),
+    border-color var(--duration-med) var(--ease-out-expo);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-red);
+}
+
+.portraitSlot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(230, 57, 70, 0.12) 0%,
+    #121212 72%
+  );
+  color: var(--text-subtle-light);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.portraitImage {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.placeholderIcon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  color: var(--text-muted-light);
+}
+
+.slotLabel {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.bio {
+  font-size: 0.92rem;
+  color: var(--text-muted-light);
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.28rem 0.6rem;
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-border-dark);
+  color: var(--text-light);
+}
+
+.expNote {
+  font-size: 0.82rem;
+  color: var(--text-subtle-light);
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

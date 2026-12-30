@@ -1,0 +1,69 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 2rem;
+  border-radius: var(--radius-xs);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.solidCard {
+  border-style: solid;
+  border-color: var(--color-border-dark);
+  background-color: var(--color-charcoal);
+}
+
+.quoteIcon {
+  color: var(--color-red);
+}
+
+.feedback {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-muted-light);
+  font-style: italic;
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.category {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.devBanner {
+  margin-top: 1.5rem;
+  font-size: 0.86rem;
+  color: var(--text-subtle-light);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

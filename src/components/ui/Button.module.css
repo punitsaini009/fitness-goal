@@ -1,0 +1,129 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background-color var(--duration-med) var(--ease-out-expo),
+    color var(--duration-med) var(--ease-out-expo),
+    border-color var(--duration-med) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-med) var(--ease-out-expo);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btnCompact {
+  min-height: 42px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+.btnFull {
+  width: 100%;
+}
+
+/* Primary Athletic Red */
+.primary {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  border-color: var(--color-red);
+}
+
+.primary:hover {
+  background-color: var(--color-red-hover);
+  border-color: var(--color-red-hover);
+  box-shadow: var(--shadow-red);
+  transform: translateY(-2px);
+}
+
+/* High-contrast White on Dark */
+.light {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-color: var(--color-white);
+}
+
+.light:hover {
+  background-color: var(--color-offwhite);
+  transform: translateY(-2px);
+}
+
+/* Deep Black on Light / Red */
+.dark {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.dark:hover {
+  background-color: var(--color-charcoal);
+  transform: translateY(-2px);
+}
+
+/* Outline Light */
+.outlineLight {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.outlineLight:hover {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+/* Outline Dark */
+.outlineDark {
+  background-color: transparent;
+  color: var(--color-black);
+  border-color: rgba(9, 9, 9, 0.28);
+}
+
+.outlineDark:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+  transform: translateY(-2px);
+}
+
+/* WhatsApp Direct */
+.whatsapp {
+  background-color: var(--color-whatsapp);
+  color: #062111;
+  border-color: var(--color-whatsapp);
+}
+
+.whatsapp:hover {
+  background-color: var(--color-whatsapp-dark);
+  border-color: var(--color-whatsapp-dark);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  transition: transform var(--duration-med) var(--ease-out-expo);
+}
+
+.btn:hover .arrowIcon {
+  transform: translateX(4px);
+}

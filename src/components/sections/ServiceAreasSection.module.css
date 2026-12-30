@@ -1,0 +1,215 @@
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.mainLocationBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(230, 57, 70, 0.4);
+  background-color: var(--color-red-soft);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lightBadge {
+  color: var(--color-black);
+}
+
+/* 3 Service Area Cards */
+.areaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.areaCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.85rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-charcoal);
+  transition:
+    transform var(--duration-med) var(--ease-out-expo),
+    border-color var(--duration-med) var(--ease-out-expo);
+}
+
+.areaCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-red);
+}
+
+.light .areaCard {
+  background-color: var(--color-white);
+  border-color: var(--color-border-light);
+}
+
+.light .areaCard:hover {
+  border-color: var(--color-red);
+  box-shadow: var(--shadow-card-light);
+}
+
+.pinBox {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-red-soft);
+  color: var(--color-red);
+}
+
+.areaLabel {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.areaName {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.light .areaName {
+  color: var(--color-black);
+}
+
+.areaDesc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted-light);
+}
+
+.light .areaDesc {
+  color: var(--text-muted-dark);
+}
+
+/* Google Maps Block */
+.mapLayout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: stretch;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-charcoal);
+}
+
+.light .mapLayout {
+  background-color: var(--color-white);
+  border-color: var(--color-border-light);
+}
+
+.mapInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.mapHeading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.light .mapHeading {
+  color: var(--color-black);
+}
+
+.mapCopy {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-muted-light);
+}
+
+.light .mapCopy {
+  color: var(--text-muted-dark);
+}
+
+.areaMiniList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.areaMiniItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.light .areaMiniItem {
+  color: var(--color-black);
+}
+
+.quickContacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.mapFrameWrap {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #111111;
+}
+
+.mapFrameWrapCompact {
+  min-height: 300px;
+}
+
+.mapIframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: contrast(1.03) saturate(0.92);
+}
+
+@media (max-width: 980px) {
+  .areaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mapLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .mapFrameWrap {
+    min-height: 320px;
+  }
+}
