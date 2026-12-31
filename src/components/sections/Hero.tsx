@@ -28,11 +28,11 @@ export function Hero() {
                       fill
                       priority={dupIndex === 0 && idx < 2}
                       loading={dupIndex === 0 && idx < 2 ? "eager" : "lazy"}
-                      sizes="(max-width: 900px) 100vw, 90vw"
+                      sizes="(max-width: 480px) 92vw, (max-width: 767px) 84vw, (max-width: 1023px) 72vw, (max-width: 1440px) 90vw, 1520px"
                       quality={82}
                       className={styles.slideImage}
                       style={{
-                        objectPosition: slide.objectPosition ?? "68% 26%",
+                        objectPosition: slide.objectPosition ?? "62% 30%",
                       }}
                     />
                   </div>
