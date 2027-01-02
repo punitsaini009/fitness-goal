@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Play, X } from "lucide-react";
 import { galleryCategories, galleryItems } from "@/data/gallery";
-import type { GalleryCategory } from "@/types";
+import type { GalleryCategory, GalleryItem } from "@/types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import styles from "./GallerySection.module.css";
@@ -15,6 +15,15 @@ interface GallerySectionProps {
   limit?: number;
 }
 
+interface PublicMediaApiItem {
+  id: string;
+  title: string;
+  description: string;
+  category: Exclude<GalleryCategory, "All">;
+  media_type: "image" | "video";
+  signed_url: string;
+}
+
 export function GallerySection({
   compactHeader = false,
   limit,
@@ -22,8 +31,53 @@ export function GallerySection({
   const [selectedCategory, setSelectedCategory] =
     useState<GalleryCategory>("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [ownerMedia, setOwnerMedia] = useState<GalleryItem[]>([]);
+  const [loadingMedia, setLoadingMedia] = useState(true);
+  const [mediaError, setMediaError] = useState<string | null>(null);
 
-  const filtered = galleryItems.filter(
+  useEffect(() => {
+    let active = true;
+    fetch("/api/gallery/media")
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error("Could not load published gallery updates.");
+        }
+        return (await res.json()) as { media?: PublicMediaApiItem[] };
+      })
+      .then((json) => {
+        if (!active) return;
+        const list = json?.media ?? [];
+        const mapped: GalleryItem[] = list.map((item) => ({
+          id: `owner-${item.id}`,
+          title: item.title,
+          category: item.category,
+          description: item.description,
+          image: item.signed_url,
+          imageAlt: item.title,
+          mediaType: item.media_type,
+          videoUrl: item.media_type === "video" ? item.signed_url : undefined,
+          span: "normal",
+        }));
+        setOwnerMedia(mapped);
+        setMediaError(null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setMediaError(
+          "Latest gallery uploads could not be loaded right now. Showing curated photos."
+        );
+      })
+      .finally(() => {
+        if (active) setLoadingMedia(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allItems = [...ownerMedia, ...galleryItems];
+  const filtered = allItems.filter(
     (item) => selectedCategory === "All" || item.category === selectedCategory
   );
   const visibleItems = limit ? filtered.slice(0, limit) : filtered;
@@ -95,6 +149,18 @@ export function GallerySection({
           ))}
         </div>
 
+        {loadingMedia && (
+          <p className={styles.statusNote} role="status">
+            Checking for latest published photos and videos...
+          </p>
+        )}
+
+        {mediaError && (
+          <p className={`${styles.statusNote} ${styles.statusError}`} role="alert">
+            {mediaError}
+          </p>
+        )}
+
         <div className={styles.grid}>
           {visibleItems.map((item, idx) => (
             <button
@@ -104,20 +170,41 @@ export function GallerySection({
               onClick={() => setActiveIndex(idx)}
               aria-label={`View larger image: ${item.title}`}
             >
-              <Image
-                src={item.image}
-                alt={item.imageAlt}
-                fill
-                sizes={
-                  item.span === "wide"
-                    ? "(max-width: 600px) 100vw, 66vw"
-                    : "(max-width: 600px) 100vw, 33vw"
-                }
-                className={styles.image}
-              />
+              {item.mediaType === "video" && item.videoUrl ? (
+                <video
+                  src={item.videoUrl}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className={styles.tileVideo}
+                  aria-hidden="true"
+                />
+              ) : (
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fill
+                  unoptimized={item.id.startsWith("owner-")}
+                  sizes={
+                    item.span === "wide"
+                      ? "(max-width: 600px) 100vw, 66vw"
+                      : "(max-width: 600px) 100vw, 33vw"
+                  }
+                  className={styles.image}
+                />
+              )}
               <span className={styles.expandIcon} aria-hidden="true">
-                <Maximize2 size={16} />
+                {item.mediaType === "video" ? (
+                  <Play size={16} />
+                ) : (
+                  <Maximize2 size={16} />
+                )}
               </span>
+              {item.mediaType === "video" && (
+                <span className={styles.videoBadge} aria-hidden="true">
+                  <Play size={11} /> Video
+                </span>
+              )}
               <div className={styles.overlay}>
                 <span className={styles.tileCat}>{item.category}</span>
                 <span className={styles.tileTitle}>{item.title}</span>
@@ -157,13 +244,24 @@ export function GallerySection({
               </button>
 
               <div className={styles.lightboxMedia}>
-                <Image
-                  src={activeItem.image}
-                  alt={activeItem.imageAlt}
-                  fill
-                  sizes="90vw"
-                  className={styles.lightboxImg}
-                />
+                {activeItem.mediaType === "video" && activeItem.videoUrl ? (
+                  <video
+                    src={activeItem.videoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className={styles.lightboxVideo}
+                  />
+                ) : (
+                  <Image
+                    src={activeItem.image}
+                    alt={activeItem.imageAlt}
+                    fill
+                    unoptimized={activeItem.id.startsWith("owner-")}
+                    sizes="90vw"
+                    className={styles.lightboxImg}
+                  />
+                )}
               </div>
 
               <div className={styles.lightboxFooter}>

@@ -167,6 +167,29 @@ export interface GalleryItem {
   image: string;
   imageAlt: string;
   span?: "wide" | "tall" | "normal";
+  mediaType?: "image" | "video";
+  videoUrl?: string;
+}
+
+export interface OwnerMediaRecord {
+  id: string;
+  title: string;
+  description: string;
+  category: Exclude<GalleryCategory, "All">;
+  media_type: "image" | "video";
+  storage_bucket: string;
+  storage_path: string | null;
+  /** Dynamically generated short-lived signed URL (never stored in DB). */
+  signed_url?: string | null;
+  format: string | null;
+  bytes: number | null;
+  width: number | null;
+  height: number | null;
+  duration: number | null;
+  is_published: boolean;
+  uploaded_by: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface TestimonialItem {
