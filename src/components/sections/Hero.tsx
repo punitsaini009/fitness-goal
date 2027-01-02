@@ -27,7 +27,6 @@ export function Hero() {
                       alt={dupIndex === 0 ? slide.alt : ""}
                       fill
                       priority={dupIndex === 0 && idx === 0}
-                      fetchPriority={dupIndex === 0 && idx === 0 ? "high" : undefined}
                       loading={dupIndex === 0 && idx < 2 ? "eager" : "lazy"}
                       sizes="(max-width: 480px) 92vw, (max-width: 767px) 84vw, (max-width: 1023px) 72vw, (max-width: 1440px) 90vw, 1520px"
                       quality={78}
