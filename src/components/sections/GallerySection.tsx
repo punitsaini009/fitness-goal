@@ -184,6 +184,7 @@ export function GallerySection({
                   src={item.image}
                   alt={item.imageAlt}
                   fill
+                  loading="lazy"
                   unoptimized={item.id.startsWith("owner-")}
                   sizes={
                     item.span === "wide"
